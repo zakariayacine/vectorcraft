@@ -266,8 +266,8 @@ pub fn install_fonts(ctx: &egui::Context) {
     ctx.set_fonts(fonts);
 }
 
-/// An installed font with the Arabic presentation forms the right-to-left catalogs are drawn in
-/// (see `i18n::arabic`), as a last fallback of every family: the bundled UI fonts have no Arabic.
+/// An installed Arabic font (egui shapes it with HarfBuzz; `i18n::arabic` orders the runs), as a
+/// last fallback of every family: the bundled UI fonts have no Arabic.
 /// Windows, macOS and most Linux desktops ship one; without one the Arabic interface shows boxes.
 /// Until craft-fonts carries an Arabic UI face (then `add_craft_fonts` takes over).
 #[cfg(not(target_arch = "wasm32"))]
@@ -279,7 +279,7 @@ fn add_installed_rtl_font(fonts: &mut FontDefinitions) {
     let face = ["Segoe UI", "Arial", "Tahoma", "Noto Sans Arabic", "Geeza Pro", "DejaVu Sans", "Noto Naskh Arabic UI"]
         .into_iter()
         .filter_map(|family| db.face(family, "Regular"))
-        .find(|f| f.covers('ب') && f.covers('\u{FEDF}') && f.covers('\u{FEFB}'));
+        .find(|f| f.covers('ب') && f.covers('ل') && f.covers('ء'));
     let Some(face) = face else { return };
     let Some(path) = face.path() else { return };
     let Ok(bytes) = std::fs::read(path) else { return };

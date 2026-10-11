@@ -1062,9 +1062,9 @@ fn as_template(s: &str) -> String {
     out
 }
 
-/// Arabic covers every menu label in the software vocabulary its users know, is drawn from
-/// visual strings (joined presentation forms, the line reversed) since egui lays text out left to
-/// right, resolves from every `ar-*` locale, and has the six CLDR plural forms.
+/// Arabic covers every menu label in the software vocabulary its users know, is stored in visual
+/// run order (egui shapes each Arabic run with HarfBuzz but doesn't reorder runs), resolves from
+/// every `ar-*` locale, and has the six CLDR plural forms.
 #[test]
 fn arabic_reads_as_arabic() {
     let ar = Lang::from_code("ar").expect("ar registered");
@@ -1072,17 +1072,18 @@ fn arabic_reads_as_arabic() {
     for (en, logical) in [("File", "ملف"), ("Edit", "تحرير"), ("Layers", "الطبقات"), ("Save As…", "حفظ باسم…"), ("Undo", "تراجع")]
     {
         assert_eq!(tr(ar, en), super::arabic::visual(logical), "{en}");
-        assert_ne!(tr(ar, en), logical, "{en}: the catalog holds visual strings, not the logical text");
     }
-    // Joined forms, not isolated letters: the feh of ملف is final (U+FED2), the meem initial (U+FEE3).
-    assert!(tr(ar, "File").contains('\u{FED2}') && tr(ar, "File").contains('\u{FEE3}'), "{:?}", tr(ar, "File"));
-    assert!(ar.name().contains('\u{FE94}'), "the language's own name is visual too: {:?}", ar.name());
+    // A one-word label is the logical text; a label of several runs is in visual order.
+    assert_eq!(tr(ar, "File"), "ملف");
+    assert_eq!(tr(ar, "Save As…"), "…باسم حفظ");
+    assert_eq!(tr(ar, "Export As SVG…"), "…SVG بصيغة تصدير");
+    assert_eq!(ar.name(), "العربية");
     for tag in ["ar", "ar_SA.UTF-8", "ar-EG", "ar_MA", "ar-Arab-DZ"] {
         assert_eq!(lang_from_tag(tag), Some(ar), "{tag}");
     }
     let forms: Vec<usize> = [0, 1, 2, 3, 10, 11, 99, 100, 103, 111, 200].into_iter().map(plural_arabic).collect();
     assert_eq!(forms, [0, 1, 2, 3, 3, 4, 4, 5, 3, 4, 5]);
-    // The placeholder of a message survives shaping and is filled in.
+    // The placeholder of a message survives reordering and is filled in.
     let shown = message(ar, "Updated 3 linked file(s) changed on disk");
     assert!(shown.contains('3') && !shown.contains("{_1}"), "{shown}");
 }
