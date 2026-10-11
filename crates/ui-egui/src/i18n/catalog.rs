@@ -147,28 +147,41 @@ pub fn parse_entries(text: &str) -> (Vec<Entry>, Vec<String>) {
 }
 
 impl Catalog {
+    /// A catalog as written (tests).
+    #[cfg(test)]
     pub fn parse(text: &str) -> Catalog {
+        Catalog::parse_with(text, None)
+    }
+
+    /// Parse a catalog whose translations are first passed through `visual` (a right-to-left
+    /// language's, see `i18n::arabic`): each plural form and each message template separately,
+    /// so the `|` between the forms and the `{name}` placeholders keep their meaning.
+    pub fn parse_with(text: &str, visual: Option<fn(&str) -> String>) -> Catalog {
+        let shape = |s: String| match visual {
+            Some(f) => f(&s),
+            None => s,
+        };
         let mut c = Catalog::default();
         for (ctx, src, tr) in parse_entries(text).0 {
             match ctx.as_str() {
                 "" => {
-                    c.plain.insert(src, tr);
+                    c.plain.insert(src, shape(tr));
                 }
                 "@id" => {
-                    c.ids.insert(src, tr);
+                    c.ids.insert(src, shape(tr));
                 }
                 "@plural" => {
-                    c.plurals.insert(src, tr.split('|').map(str::to_string).collect());
+                    c.plurals.insert(src, tr.split('|').map(|form| shape(form.to_string())).collect());
                 }
                 "@msg" => {
                     if src.contains('{') {
-                        c.templates.extend(Template::parse(&src, tr));
+                        c.templates.extend(Template::parse(&src, shape(tr)));
                     } else {
-                        c.messages.insert(src, tr);
+                        c.messages.insert(src, shape(tr));
                     }
                 }
                 _ => {
-                    c.contextual.insert(format!("{ctx}\u{1}{src}"), tr);
+                    c.contextual.insert(format!("{ctx}\u{1}{src}"), shape(tr));
                 }
             }
         }

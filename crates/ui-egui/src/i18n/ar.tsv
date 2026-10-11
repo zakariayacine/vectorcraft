@@ -1,0 +1,746 @@
+# Arabic (ar) catalog. Same format as zh-hant.tsv:  context <TAB> source <TAB> translation
+# (empty context = a plain UI string; `@id` = a command id; `@plural` = the six CLDR forms
+# "zero|one|two|few|many|other", see `plural_arabic` in i18n/mod.rs).
+#
+# Written in LOGICAL order, as any Arabic text is typed. egui lays text out left to right without
+# the bidirectional algorithm or Arabic shaping, so the catalog is turned into visual strings when
+# it is parsed (`i18n/arabic.rs`: joined presentation forms, each line reversed, Latin words and
+# digits kept in their order). Keep writing rows here the normal way.
+#
+# Clean-room: every entry is written from the plain meaning of VectorCraft's English label in
+# Modern Standard Arabic, with the vocabulary of everyday Arabic desktop software (ملف، تحرير،
+# عرض، نافذة، مساعدة; commands as verbal nouns: فتح، حفظ، تراجع) and of vector illustration
+# (لوح الرسم، مسار، نقطة ارتكاز، حد، تعبئة، طبقة، تدرج، رمز، فرشاة). No other application's Arabic
+# localisation was consulted or copied; add entries the same way. Product and technology names
+# (VectorCraft, ArtCraft, SVG, PDF, OpenType, CMYK, RGB, sRGB) stay in Latin letters; the
+# trailing "…" of dialog commands is kept; "&" reads "و".
+#
+# Coverage: every menu label (tested: `menu_catalogs_translate_every_menu_label`); panels and dialogs fall
+# back to English for now. Left in English on purpose (`MENU_KEEP_AS_IS` in the tests): the product
+# name, language names, OpenType, the built-in workspace names and the perspective grid presets.
+	Glowing Edges…	حواف متوهجة…
+	About VectorCraft	حول VectorCraft
+	Align to Path	محاذاة إلى المسار
+	Cut Path at Selected Anchor Points	قص المسار عند نقاط الارتكاز المحددة
+	Join Our Discord	انضم إلى Discord
+	Language	اللغة
+	UI Brightness	سطوع الواجهة
+	Dark	داكن
+	Medium Dark	داكن متوسط
+	Medium Light	فاتح متوسط
+	Light	فاتح
+	Quit VectorCraft	إنهاء VectorCraft
+	File	ملف
+	New…	جديد…
+	New from Template…	جديد من قالب…
+	Open…	فتح…
+	Open Recent Files	فتح الملفات الأخيرة
+	Clear Recent Files	مسح الملفات الأخيرة
+	Show in Folder	إظهار في المجلد
+	Close	إغلاق
+	Close All	إغلاق الكل
+	Save	حفظ
+	Save As…	حفظ باسم…
+	Save a Copy…	حفظ نسخة…
+	Save as Template…	حفظ كقالب…
+	Save as PDF…	حفظ بصيغة PDF…
+	Save for Office Documents…	حفظ لمستندات Office…
+	Revert	استعادة
+	Place…	إدراج…
+	Export	تصدير
+	Export for Screens…	تصدير للشاشات…
+	Export As…	تصدير باسم…
+	Export As SVG…	تصدير بصيغة SVG…
+	Export As PNG…	تصدير بصيغة PNG…
+	Save for Web (Legacy)…	حفظ للويب (قديم)…
+	Export Selection…	تصدير التحديد…
+	Package…	تجميع الحزمة…
+	Scripts	البرامج النصية
+	Other Script…	برنامج نصي آخر…
+	Document Setup…	إعداد المستند…
+	Document Color Mode	وضع ألوان المستند
+	CMYK Color	ألوان CMYK
+	RGB Color	ألوان RGB
+	File Info…	معلومات الملف…
+	Print…	طباعة…
+	Edit	تحرير
+	Undo	تراجع
+	Redo	إعادة
+	Cut	قص
+	Copy	نسخ
+	Paste	لصق
+	Paste in Front	لصق في الأمام
+	Paste in Back	لصق في الخلف
+	Paste in Place	لصق في المكان نفسه
+	Paste on All Artboards	لصق على كل ألواح الرسم
+	Paste without Formatting	لصق بدون تنسيق
+	Clear	مسح
+	Find and Replace…	بحث واستبدال…
+	Find Next	بحث عن التالي
+	Spelling	التدقيق الإملائي
+	Auto Spell Check	تدقيق إملائي تلقائي
+	Check Spelling…	تدقيق الإملاء…
+	Edit Custom Dictionary…	تحرير القاموس المخصص…
+	Edit Colors	تحرير الألوان
+	Recolor Artwork…	إعادة تلوين العمل الفني…
+	Recolor with Preset	إعادة تلوين بإعداد مسبق
+	1 Color Job…	مهمة بلون واحد…
+	2 Color Job…	مهمة بلونين…
+	3 Color Job…	مهمة بثلاثة ألوان…
+	Color Library…	مكتبة الألوان…
+	Adjust Color Balance…	ضبط توازن الألوان…
+	Blend Front to Back	مزج من الأمام إلى الخلف
+	Blend Horizontally	مزج أفقي
+	Blend Vertically	مزج رأسي
+	Convert to CMYK	تحويل إلى CMYK
+	Convert to Grayscale	تحويل إلى تدرج رمادي
+	Convert to RGB	تحويل إلى RGB
+	Invert Colors	عكس الألوان
+	Overprint Black…	طباعة الأسود فوق الطبقات…
+	Saturate…	تشبيع…
+	Edit Original	تحرير الأصل
+	Transparency Flattener Presets…	إعدادات تسطيح الشفافية المسبقة…
+	Print Presets…	إعدادات الطباعة المسبقة…
+	PDF Presets…	إعدادات PDF المسبقة…
+	Perspective Grid Presets…	إعدادات شبكة المنظور المسبقة…
+	Color Settings…	إعدادات الألوان…
+	Assign Profile…	تعيين ملف تعريف…
+	Keyboard Shortcuts…	اختصارات لوحة المفاتيح…
+	Preferences…	التفضيلات…
+	Object	كائن
+	Transform	تحويل
+	Transform Again	تكرار التحويل
+	Move…	نقل…
+	Rotate…	تدوير…
+	Reflect…	انعكاس…
+	Scale…	تغيير الحجم…
+	Shear…	إمالة…
+	Transform Each…	تحويل كل عنصر…
+	Reset Bounding Box	إعادة تعيين المربع المحيط
+	Arrange	ترتيب
+	Bring to Front	إحضار إلى الأمام
+	Bring Forward	إحضار للأمام خطوة
+	Send Backward	إرسال للخلف خطوة
+	Send to Back	إرسال إلى الخلف
+	Send to Current Layer	إرسال إلى الطبقة الحالية
+	Align	محاذاة
+	Horizontal Align Left	محاذاة أفقية إلى اليسار
+	Horizontal Align Center	محاذاة أفقية إلى الوسط
+	Horizontal Align Right	محاذاة أفقية إلى اليمين
+	Vertical Align Top	محاذاة رأسية إلى الأعلى
+	Vertical Align Center	محاذاة رأسية إلى الوسط
+	Vertical Align Bottom	محاذاة رأسية إلى الأسفل
+	Group	تجميع
+	Ungroup	فك التجميع
+	Lock	قفل
+	Selection	التحديد
+	All Artwork Above	كل العمل الفني فوقه
+	Other Layers	الطبقات الأخرى
+	Unlock All	إلغاء قفل الكل
+	Hide	إخفاء
+	Show All	إظهار الكل
+	Expand…	توسيع…
+	Expand Appearance	توسيع المظهر
+	Crop Image	اقتصاص الصورة
+	Mask	قناع
+	Rasterize…	تحويل إلى نقطية…
+	Create Gradient Mesh…	إنشاء شبكة تدرج…
+	Create Object Mosaic…	إنشاء فسيفساء كائنات…
+	Vector Halftone…	نصف درجة متجهي…
+	Create Trim Marks	إنشاء علامات القص
+	Flatten Transparency…	تسطيح الشفافية…
+	Make Pixel Perfect	ضبط على شبكة البكسل
+	Slice	شريحة
+	Make	إنشاء
+	Make and Expand	إنشاء وتوسيع
+	Release	تحرير الارتباط
+	Create from Guides	إنشاء من الأدلة
+	Create from Selection	إنشاء من التحديد
+	Duplicate Slice	تكرار الشريحة
+	Combine Slices	دمج الشرائح
+	Divide Slices…	تقسيم الشرائح…
+	Delete All	حذف الكل
+	Slice Options…	خيارات الشريحة…
+	Clip to Artboard	قص إلى لوح الرسم
+	Path	مسار
+	Join	وصل
+	Average…	توسيط النقاط…
+	Outline Stroke	تحويل الحد إلى مسار
+	Offset Path…	إزاحة المسار…
+	Reverse Path Direction	عكس اتجاه المسار
+	Simplify…	تبسيط…
+	Add Anchor Points	إضافة نقاط ارتكاز
+	Remove Anchor Points	إزالة نقاط الارتكاز
+	Divide Objects Below	تقسيم الكائنات أسفله
+	Split Into Grid…	تقسيم إلى شبكة…
+	Clean Up…	تنظيف…
+	Shape	شكل
+	Convert to Shape	تحويل إلى شكل
+	Expand Shape	توسيع الشكل
+	Pattern	نقش
+	Edit Pattern	تحرير النقش
+	Tile Edge Color…	لون حافة البلاطة…
+	Repeat	تكرار
+	Radial	شعاعي
+	Grid	شبكة
+	Mirror	مرآة
+	Options…	خيارات…
+	Blend	مزج
+	Blend Options…	خيارات المزج…
+	Expand	توسيع
+	Replace Spine	استبدال العمود الفقري
+	Reverse Spine	عكس العمود الفقري
+	Reverse Front to Back	عكس الأمام والخلف
+	Envelope Distort	تشويه بغلاف
+	Make with Warp…	إنشاء بالالتواء…
+	Reset with Warp…	إعادة التعيين بالالتواء…
+	Make with Mesh…	إنشاء بشبكة…
+	Reset with Mesh…	إعادة التعيين بشبكة…
+	Make with Top Object	إنشاء بالكائن العلوي
+	Envelope Options…	خيارات الغلاف…
+	Edit Contents	تحرير المحتوى
+	Edit Envelope	تحرير الغلاف
+	Perspective	منظور
+	Attach to Active Plane	إرفاق بالمستوى النشط
+	Release with Perspective	تحرير من المنظور
+	Move Plane to Match Object	نقل المستوى ليطابق الكائن
+	Edit Text	تحرير النص
+	Live Paint	تلوين حي
+	Merge	دمج
+	Gap Options…	خيارات الفجوات…
+	Image Trace	تتبع الصورة
+	Text Wrap	التفاف النص
+	Text Wrap Options…	خيارات التفاف النص…
+	Clipping Mask	قناع قص
+	Edit Clipping Path	تحرير مسار القص
+	Compound Path	مسار مركب
+	Artboards	ألواح الرسم
+	Convert to Artboards	تحويل إلى ألواح رسم
+	Rearrange All Artboards…	إعادة ترتيب كل ألواح الرسم…
+	Fit to Artwork Bounds	ملاءمة لحدود العمل الفني
+	Fit to Selected Art	ملاءمة للعمل الفني المحدد
+	Graph	رسم بياني
+	Type…	النوع…
+	Data…	البيانات…
+	Design…	التصميم…
+	Column…	العمود…
+	Marker…	العلامة…
+	Collect for Export	تجميع للتصدير
+	As Single Asset	كأصل واحد
+	As Multiple Assets	كأصول متعددة
+	Plug-ins	الإضافات
+	No filter plug-ins installed	لا توجد إضافات مرشحات مثبتة
+	Install Plug-in…	تثبيت إضافة…
+	Reload Plug-ins	إعادة تحميل الإضافات
+	Type	كتابة
+	Font	الخط
+	Recent Fonts	الخطوط الأخيرة
+	Size	الحجم
+	Glyphs	المحارف
+	Insert Special Character	إدراج حرف خاص
+	Bullet	نقطة تعداد
+	Copyright Symbol	رمز حقوق النشر
+	Ellipsis	علامة الحذف
+	Paragraph Symbol	رمز الفقرة
+	Registered Trademark Symbol	رمز العلامة التجارية المسجلة
+	Section Symbol	رمز الفصل
+	Trademark Symbol	رمز العلامة التجارية
+	Em Dash	شرطة طويلة
+	En Dash	شرطة متوسطة
+	Discretionary Hyphen	واصلة اختيارية
+	Nonbreaking Hyphen	واصلة غير فاصلة
+	Double Left Quotation Marks	علامتا اقتباس مزدوجتان يسرى
+	Double Right Quotation Marks	علامتا اقتباس مزدوجتان يمنى
+	Single Left Quotation Mark	علامة اقتباس مفردة يسرى
+	Single Right Quotation Mark	علامة اقتباس مفردة يمنى
+	Insert Whitespace Character	إدراج حرف مسافة
+	Em Space	مسافة بعرض M
+	En Space	مسافة بعرض N
+	Hair Space	مسافة شعرية
+	Sixth Space	مسافة سدس
+	Thin Space	مسافة رفيعة
+	Nonbreaking Space	مسافة غير فاصلة
+	Figure Space	مسافة بعرض رقم
+	Punctuation Space	مسافة بعرض علامة ترقيم
+	Third Space	مسافة ثلث
+	Quarter Space	مسافة ربع
+	Insert Break Character	إدراج حرف فاصل
+	Forced Line Break	فاصل سطر إجباري
+	Tab	جدولة
+	Convert To Area Type	تحويل إلى نص مساحة
+	Convert To Point Type	تحويل إلى نص نقطة
+	Area Type Options…	خيارات نص المساحة…
+	Type on a Path	نص على مسار
+	Rainbow	قوس قزح
+	Skew	انحراف
+	3D Ribbon	شريط ثلاثي الأبعاد
+	Stair Step	درج
+	Gravity	جاذبية
+	Type on a Path Options…	خيارات النص على مسار…
+	Threaded Text	نص متسلسل
+	Create	إنشاء
+	Release Selection	تحرير التحديد
+	Remove Threading	إزالة التسلسل
+	Fit Headline	ملاءمة العنوان
+	Find Font…	بحث عن خط…
+	Change Case	تغيير حالة الأحرف
+	UPPERCASE	أحرف كبيرة
+	lowercase	أحرف صغيرة
+	Title Case	حالة العنوان
+	Sentence case	حالة الجملة
+	Smart Punctuation…	ترقيم ذكي…
+	Create Outlines	تحويل إلى مسارات
+	Optical Margin Alignment	محاذاة الهامش البصرية
+	Fill with Placeholder Text	تعبئة بنص مؤقت
+	Insert Inline Symbol	إدراج رمز ضمن النص
+	Show Hidden Characters	إظهار الأحرف المخفية
+	Bold	غامق
+	Italic	مائل
+	Hide Hidden Characters	إخفاء الأحرف المخفية
+	Type Orientation	اتجاه الكتابة
+	Horizontal	أفقي
+	Vertical	رأسي
+	Select	تحديد
+	All	الكل
+	All on Active Artboard	الكل على لوح الرسم النشط
+	Deselect	إلغاء التحديد
+	Reselect	إعادة التحديد
+	Inverse	عكس التحديد
+	Next Object Above	الكائن التالي فوقه
+	Next Object Below	الكائن التالي أسفله
+	Same	المتشابه
+	Appearance	المظهر
+	Appearance Attribute	سمة المظهر
+	Blending Mode	وضع المزج
+	Fill & Stroke	التعبئة والحد
+	Fill Color	لون التعبئة
+	Opacity	العتامة
+	Stroke Color	لون الحد
+	Stroke Weight	سمك الحد
+	Graphic Style	النمط الرسومي
+	Symbol Instance	مثيل الرمز
+	Font Family	عائلة الخط
+	Font Family & Style	عائلة الخط ونمطه
+	Font Family, Style & Size	عائلة الخط ونمطه وحجمه
+	Font Size	حجم الخط
+	Text Fill Color	لون تعبئة النص
+	Text Stroke Color	لون حد النص
+	All on Same Layers	الكل على الطبقات نفسها
+	Direction Handles	مقابض الاتجاه
+	Brush Strokes	ضربات الفرشاة
+	Bristle Brush Strokes	ضربات فرشاة الشعيرات
+	Clipping Masks	أقنعة القص
+	Slices	الشرائح
+	Stray Points	النقاط الشاردة
+	Open Paths	المسارات المفتوحة
+	All Text Objects	كل كائنات النص
+	Point Text Objects	كائنات نص النقطة
+	Area Text Objects	كائنات نص المساحة
+	Start Global Edit	بدء التحرير الشامل
+	Save Selection…	حفظ التحديد…
+	Edit Selection…	تحرير التحديد…
+	Effect	تأثير
+	Apply Last Effect	تطبيق التأثير الأخير
+	Last Effect…	التأثير الأخير…
+	Document Raster Effects Settings…	إعدادات التأثيرات النقطية للمستند…
+	Vector Effects	تأثيرات متجهية
+	3D and Materials	ثلاثي الأبعاد والخامات
+	Extrude & Bevel…	بثق وشطف…
+	Revolve…	تدوير مجسم…
+	Inflate…	نفخ…
+	Materials…	الخامات…
+	Color Adjustments	تعديلات الألوان
+	Brightness/Contrast…	السطوع/التباين…
+	Curves…	المنحنيات…
+	Hue/Saturation…	الصبغة/التشبع…
+	Levels…	المستويات…
+	Shift to Color…	إزاحة إلى لون…
+	Temperature/Tint…	درجة الحرارة/الصبغة…
+	Rectangle…	مستطيل…
+	Rounded Rectangle…	مستطيل مستدير الزوايا…
+	Ellipse…	قطع ناقص…
+	Crop Marks	علامات الاقتصاص
+	Distort & Transform	تشويه وتحويل
+	Free Distort…	تشويه حر…
+	Pucker & Bloat…	تقليص وانتفاخ…
+	Roughen…	تخشين…
+	Transform…	تحويل…
+	Tweak…	تعديل عشوائي…
+	Twist…	لي…
+	Zig Zag…	متعرج…
+	Pathfinder	مستكشف المسارات
+	Add	إضافة
+	Intersect	تقاطع
+	Exclude	استبعاد
+	Subtract	طرح
+	Minus Back	طرح الخلفي
+	Divide	تقسيم
+	Trim	تشذيب
+	Crop	اقتصاص
+	Outline	تخطيط
+	Stylize	تنميق
+	Round Corners…	زوايا مستديرة…
+	Scribble…	خربشة…
+	Drop Shadow…	ظل ساقط…
+	Inner Glow…	توهج داخلي…
+	Outer Glow…	توهج خارجي…
+	Feather…	تنعيم الحواف…
+	SVG Filters	مرشحات SVG
+	Apply SVG Filter…	تطبيق مرشح SVG…
+	Warp	التواء
+	Arc…	قوس…
+	Arc Lower…	قوس سفلي…
+	Arc Upper…	قوس علوي…
+	Arch…	عقد…
+	Bulge…	انتفاخ…
+	Shell Lower…	صدفة سفلية…
+	Shell Upper…	صدفة علوية…
+	Flag…	راية…
+	Wave…	موجة…
+	Fish…	سمكة…
+	Rise…	ارتفاع…
+	Fisheye…	عين السمكة…
+	Squeeze…	ضغط…
+	Raster Effects	تأثيرات نقطية
+	Blur	تمويه
+	Gaussian Blur…	تمويه غاوسي…
+	View	عرض
+	Preview	معاينة
+	Overprint Preview	معاينة الطباعة الفوقية
+	Pixel Preview	معاينة البكسل
+	Trim View	عرض مقصوص
+	Presentation Mode	وضع العرض التقديمي
+	Screen Mode	وضع الشاشة
+	Normal Screen Mode	وضع الشاشة العادي
+	Full Screen Mode with Menu Bar	وضع ملء الشاشة مع شريط القوائم
+	Full Screen Mode	وضع ملء الشاشة
+	Proof Setup	إعداد المعاينة الطباعية
+	Working CMYK	CMYK المستخدم
+	Legacy Macintosh RGB (Gamma 1.8)	RGB لماكنتوش القديم (غاما 1.8)
+	Internet Standard RGB (sRGB)	RGB قياسي للإنترنت (sRGB)
+	Monitor RGB	RGB الشاشة
+	Color blindness – Protanopia-type	عمى الألوان – من نوع عمى الأحمر
+	Color blindness – Deuteranopia-type	عمى الألوان – من نوع عمى الأخضر
+	Customize…	تخصيص…
+	Proof Colors	ألوان المعاينة الطباعية
+	Zoom In	تكبير
+	Zoom Out	تصغير
+	Fit Artboard in Window	ملاءمة لوح الرسم في النافذة
+	Fit All in Window	ملاءمة الكل في النافذة
+	Actual Size	الحجم الفعلي
+	Reset Rotate View	إعادة تعيين تدوير العرض
+	Hide Edges	إخفاء الحواف
+	Show Edges	إظهار الحواف
+	Hide Artboards	إخفاء ألواح الرسم
+	Show Artboards	إظهار ألواح الرسم
+	Show Print Tiling	إظهار تقسيم الطباعة
+	Hide Print Tiling	إخفاء تقسيم الطباعة
+	Hide Slices	إخفاء الشرائح
+	Show Slices	إظهار الشرائح
+	Lock Slices	قفل الشرائح
+	Rulers	المساطر
+	Show Rulers	إظهار المساطر
+	Hide Rulers	إخفاء المساطر
+	Change to Global Rulers	التبديل إلى المساطر العامة
+	Show Video Rulers	إظهار مساطر الفيديو
+	Hide Bounding Box	إخفاء المربع المحيط
+	Show Bounding Box	إظهار المربع المحيط
+	Show Transparency Grid	إظهار شبكة الشفافية
+	Hide Transparency Grid	إخفاء شبكة الشفافية
+	Hide Text Threads	إخفاء تسلسل النص
+	Show Text Threads	إظهار تسلسل النص
+	Hide Gradient Annotator	إخفاء محرر التدرج
+	Show Gradient Annotator	إظهار محرر التدرج
+	Hide Corner Widget	إخفاء أداة الزوايا
+	Show Corner Widget	إظهار أداة الزوايا
+	Guides	الأدلة
+	Hide Guides	إخفاء الأدلة
+	Show Guides	إظهار الأدلة
+	Lock Guides	قفل الأدلة
+	Unlock Guides	إلغاء قفل الأدلة
+	Make Guides	إنشاء أدلة
+	Release Guides	تحرير الأدلة
+	Clear Guides	مسح الأدلة
+	Smart Guides	الأدلة الذكية
+	Perspective Grid	شبكة المنظور
+	Show Grid	إظهار الشبكة
+	Hide Grid	إخفاء الشبكة
+	Snap to Grid	انطباق على الشبكة
+	Lock Grid	قفل الشبكة
+	Unlock Grid	إلغاء قفل الشبكة
+	Lock Station Point	قفل نقطة الوقوف
+	Define Grid…	تعريف الشبكة…
+	One Point Perspective	منظور بنقطة واحدة
+	Two Point Perspective	منظور بنقطتين
+	Three Point Perspective	منظور بثلاث نقاط
+	Save Grid as Preset…	حفظ الشبكة كإعداد مسبق…
+	Snap to Pixel	انطباق على البكسل
+	Snap to Point	انطباق على النقطة
+	Snap to Glyph	انطباق على المحرف
+	New View…	عرض جديد…
+	Edit Views…	تحرير العروض…
+	Saved View 1	العرض المحفوظ 1
+	Saved View 2	العرض المحفوظ 2
+	Saved View 3	العرض المحفوظ 3
+	Saved View 4	العرض المحفوظ 4
+	Saved View 5	العرض المحفوظ 5
+	Saved View 6	العرض المحفوظ 6
+	Saved View 7	العرض المحفوظ 7
+	Saved View 8	العرض المحفوظ 8
+	Saved View 9	العرض المحفوظ 9
+	Saved View 10	العرض المحفوظ 10
+	Window	نافذة
+	New Window	نافذة جديدة
+	Cascade	تتالي
+	Tile	تجانب
+	Float in Window	تعويم في نافذة
+	Consolidate All Windows	دمج كل النوافذ
+	Workspace	مساحة العمل
+	Reset Essentials	إعادة تعيين Essentials
+	New Workspace…	مساحة عمل جديدة…
+	Manage Workspaces…	إدارة مساحات العمل…
+	Control	التحكم
+	Contextual Task Bar	شريط المهام السياقي
+	Pin Bar Position	تثبيت موضع الشريط
+	Reset Bar Position	إعادة تعيين موضع الشريط
+	Tools	الأدوات
+	Toolbars	أشرطة الأدوات
+	Advanced	متقدم
+	Double Column	عمودان
+	Actions	الإجراءات
+	Asset Export	تصدير الأصول
+	Attributes	السمات
+	Brushes	الفرش
+	Color	اللون
+	Color Guide	دليل الألوان
+	Color Themes	سمات الألوان
+	CSS Properties	خصائص CSS
+	Document Info	معلومات المستند
+	Flattener Preview	معاينة التسطيح
+	Gradient	التدرج
+	Graphic Styles	الأنماط الرسومية
+	History	السجل
+	Info	معلومات
+	Layers	الطبقات
+	Libraries	المكتبات
+	Links	الارتباطات
+	{count} linked image(s) changed on disk. Show the new versions?	تغيرت {count} صورة مرتبطة على القرص. هل تريد إظهار الإصدارات الجديدة؟
+	Update Changed Links	تحديث الارتباطات المتغيرة
+@msg	Updated {_1} linked file(s) changed on disk	تم تحديث {_1} ملفات مرتبطة تغيرت على القرص
+	Magic Wand	العصا السحرية
+	Navigator	المستكشف
+	Pattern Options	خيارات النقش
+	Properties	الخصائص
+	Separations Preview	معاينة الفصل اللوني
+	Stroke	الحد
+	SVG Interactivity	تفاعلية SVG
+	Swatches	عينات الألوان
+	Symbols	الرموز
+	Transparency	الشفافية
+	Character	الحرف
+	Character Styles	أنماط الأحرف
+	Paragraph	الفقرة
+	Paragraph Styles	أنماط الفقرات
+	Tabs	الجدولة
+	Variables	المتغيرات
+	New Variable…	متغير جديد…
+	Unbind Variable	فك ربط المتغير
+	Delete Variable	حذف المتغير
+	New Data Set…	مجموعة بيانات جديدة…
+	Edit Data Set…	تحرير مجموعة البيانات…
+	Delete Data Set	حذف مجموعة البيانات
+	Next Data Set	مجموعة البيانات التالية
+	Previous Data Set	مجموعة البيانات السابقة
+	Make Text Dynamic	جعل النص ديناميكيًا
+	Make Visibility Dynamic	جعل الرؤية ديناميكية
+	Capture Data Set	التقاط مجموعة البيانات
+	Update Data Set	تحديث مجموعة البيانات
+	Rename Data Set…	إعادة تسمية مجموعة البيانات…
+	Variable Options…	خيارات المتغير…
+	Brush Libraries	مكتبات الفرش
+	Built-in Libraries	المكتبات المضمنة
+	User Defined	معرفة من المستخدم
+	Other Library…	مكتبة أخرى…
+	Graphic Style Libraries	مكتبات الأنماط الرسومية
+	Shadows and Glows	ظلال وتوهجات
+	Outlines and Rules	تخطيطات وخطوط
+	Hand-Drawn	مرسوم باليد
+	Gradient Finishes	لمسات التدرج
+	Shape Effects	تأثيرات الأشكال
+	Blends and Transparency	مزج وشفافية
+	Save Graphic Style Library…	حفظ مكتبة الأنماط الرسومية…
+	Swatch Libraries	مكتبات العينات
+	Default Swatches	العينات الافتراضية
+	Web Safe 216	ألوان الويب الآمنة 216
+	Grays and Neutrals	رماديات ومحايدات
+	Earth Tones	درجات ترابية
+	Skin Tone Ramps	تدرجات لون البشرة
+	Pastels	ألوان باستيل
+	Brights	ألوان زاهية
+	Metallic Gradients	تدرجات معدنية
+	Perceptual Scales	مقاييس إدراكية
+	Harmony Sets	مجموعات متناغمة
+	Gradients	التدرجات
+	Spectrum Gradients	تدرجات الطيف
+	Sky Gradients	تدرجات السماء
+	Neutral Gradients	تدرجات محايدة
+	Duotone Gradients	تدرجات ثنائية اللون
+	Radial Glows	توهجات شعاعية
+	Save Swatch Library…	حفظ مكتبة العينات…
+	Symbol Libraries	مكتبات الرموز
+	Help	مساعدة
+	ArtCraft Website	موقع ArtCraft
+	VectorCraft on getartcraft.com	VectorCraft على getartcraft.com
+	VectorCraft on GitHub	VectorCraft على GitHub
+	Search Commands…	البحث في الأوامر…
+	VectorCraft Help…	مساعدة VectorCraft…
+	Automatic	تلقائي
+	Isolate Selected Group	عزل المجموعة المحددة
+	Exit Isolation Mode	إنهاء وضع العزل
+	Make Clipping Mask	إنشاء قناع قص
+	Release Clipping Mask	تحرير قناع القص
+	Make Compound Path	إنشاء مسار مركب
+	Release Compound Path	تحرير المسار المركب
+	Select All	تحديد الكل
+	Collapse Panels to Icons	طي اللوحات إلى أيقونات
+	Collapse to Icons	طي إلى أيقونات
+	Expand Panels	توسيع اللوحات
+	About	حول
+	Contributors	المساهمون
+	Models	النماذج
+	Username	اسم المستخدم
+	Display name	الاسم المعروض
+	Real name	الاسم الحقيقي
+	Sort	فرز
+	Reverse the order	عكس الترتيب
+	Grab bag	سرد حر
+	Table	جدول
+	Name (A–Z)	الاسم (أ–ي)
+	Merged PRs	طلبات السحب المدمجة
+	Commits	الإيداعات
+	Lines added	الأسطر المضافة
+	Lines deleted	الأسطر المحذوفة
+	Line delta	صافي الأسطر
+	Binary assets added	الأصول الثنائية المضافة
+	Binary assets removed	الأصول الثنائية المحذوفة
+	First commit	أول إيداع
+	Last commit	آخر إيداع
+	First	الأول
+	Last	الأخير
+	{people} contributors · {commits} commits	{people} مساهمين · {commits} إيداعات
+	No contributor data was built into this copy.	لم تُضمَّن بيانات المساهمين في هذه النسخة.
+	No model credits were built into this copy.	لم تُضمَّن بيانات النماذج في هذه النسخة.
+	Company	الشركة
+	Version	الإصدار
+	% of all commits	% من كل الإيداعات
+	Lines +/−	الأسطر +/−
+	Drag to move	اسحب للنقل
+	Drag to move out of the set	اسحب للإخراج من المجموعة
+	Drag to float as a toolbar	اسحب لتعويمه كشريط أدوات
+	Put back in the toolbar	إعادة إلى شريط الأدوات
+	Float Panel	تعويم اللوحة
+	Dock Panel	إرساء اللوحة
+	Float Tool Group	تعويم مجموعة الأدوات
+	Services	الخدمات
+	Hide VectorCraft	إخفاء VectorCraft
+	Hide Others	إخفاء الآخرين
+	Minimize	تصغير النافذة
+	Zoom	تكبير/تصغير
+	Bring All to Front	إحضار الكل إلى الأمام
+	Settings	الإعدادات
+	General	عام
+	Selection & Anchor Display	التحديد وعرض نقاط الارتكاز
+	Units	الوحدات
+	Guides & Grid	الأدلة والشبكة
+	Hyphenation	الوصل بالشرطة
+	Performance & Storage	الأداء والتخزين
+	User Interface	واجهة المستخدم
+	Performance	الأداء
+	File Handling	معالجة الملفات
+	Clipboard Handling	معالجة الحافظة
+	Appearance of Black	مظهر اللون الأسود
+	Devices	الأجهزة
+	A file dialog is open: choose there first	مربع حوار ملف مفتوح: اختر فيه أولًا
+	The document was closed while its file dialog was open	أُغلق المستند بينما كان مربع حوار الملف مفتوحًا
+	The dialog was closed before its file dialog answered	أُغلق مربع الحوار قبل أن يجيب مربع حوار الملف
+	Shaper	مشكّل الأشكال
+	Expand Shaper Group	توسيع مجموعة المشكّل
+	Release Shaper Group	تحرير مجموعة المشكّل
+	Select Shaper Face	تحديد وجه المشكّل
+	Constrain	تقييد
+	Free Transform	تحويل حر
+	Perspective Distort	تشويه منظوري
+	Radial Blur…	تمويه شعاعي…
+	Smart Blur…	تمويه ذكي…
+	Sharpen	زيادة الحدة
+	Unsharp Mask…	قناع زيادة الحدة…
+	Pixelate	تحويل إلى بكسلات
+	Color Halftone…	نصف درجة لونية…
+	Crystallize…	تبلور…
+	Mezzotint…	نقش ميزوتنت…
+	Pointillize…	تنقيط…
+	Video	فيديو
+	De-Interlace…	إزالة التشابك…
+	NTSC Colors	ألوان NTSC
+	RGB:	RGB:
+	CMYK:	CMYK:
+	CMYK	CMYK
+	Texture	ملمس
+	Craquelure…	تشقق…
+	Grain…	حبيبات…
+	Mosaic Tiles…	بلاطات فسيفساء…
+	Patchwork…	رقع…
+	Stained Glass…	زجاج ملون…
+	Texturizer…	إضفاء ملمس…
+	System Title Bar	شريط عنوان النظام
+	Exit	خروج
+	Distort	تشويه
+	Diffuse Glow…	توهج منتشر…
+	Glass…	زجاج…
+	Ocean Ripple…	تموج المحيط…
+	Rename Data Set	إعادة تسمية مجموعة البيانات
+	Rename Variable	إعادة تسمية المتغير
+	Activate Panel	تنشيط اللوحة
+	Change Panel Layout	تغيير تخطيط اللوحة
+	Close Panel	إغلاق اللوحة
+	Move Panel	نقل اللوحة
+	Group with	تجميع مع
+	Resize panels	تغيير حجم اللوحات
+	Resize panel window	تغيير حجم نافذة اللوحة
+	Lighting	الإضاءة
+	Revolve angle	زاوية التدوير
+	Axis side	جانب المحور
+	Rotation X	الدوران X
+	Rotation Y	الدوران Y
+	Rotation Z	الدوران Z
+	Shading	التظليل
+	Direction	الاتجاه
+	Elevation	الارتفاع
+	Intensity	الشدة
+	Ambient	المحيطة
+	Segments	المقاطع
+	Show axis	إظهار المحور
+	Reset all	إعادة تعيين الكل
+	Reset to default	إعادة التعيين إلى الافتراضي
+	Reset all Revolve settings to their defaults.	إعادة تعيين كل إعدادات التدوير المجسم إلى قيمها الافتراضية.
+	Drag values or labels. Double-click a value to type.	اسحب القيم أو التسميات. انقر نقرًا مزدوجًا على قيمة لكتابتها.
+	Drag rings to rotate. Shift snaps to 15°.	اسحب الحلقات للتدوير. Shift ينطبق على 15°.
+	Drag the light, or its rings. Shift snaps to 15°.	اسحب الضوء أو حلقاته. Shift ينطبق على 15°.
+lighting	Light	الضوء
+	Keep visible surfaces only when expanding	الاحتفاظ بالأسطح المرئية فقط عند التوسيع
+	Trim covered geometry on Expand Appearance. Live preview keeps the full surface. Transparent paints and surfaces exceeding visibility limits retain all faces.	تشذيب الهندسة المغطاة عند توسيع المظهر. تحتفظ المعاينة الحية بالسطح الكامل. تحتفظ الطلاءات الشفافة والأسطح التي تتجاوز حدود الرؤية بكل الوجوه.
+	Left	يسار
+	Right	يمين
+	Offset	الإزاحة
+	Rotation	الدوران
+	Cancel	إلغاء
+	Accented Edges…	حواف مُبرزة…
+	Angled Strokes…	ضربات مائلة…
+	Crosshatch…	تهشير متقاطع…
+	Dark Strokes…	ضربات داكنة…
+	Ink Outlines…	تخطيطات حبر…
+	Spatter…	رذاذ…
+	Sprayed Strokes…	ضربات مرشوشة…
+	Sumi-e…	سومي-إي…
+	Vertical Guide	دليل رأسي
+	Horizontal Guide	دليل أفقي

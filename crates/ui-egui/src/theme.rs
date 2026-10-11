@@ -262,8 +262,36 @@ pub fn install_fonts(ctx: &egui::Context) {
     mono.extend(fallback);
     fonts.families.insert(FontFamily::Name(FONT_MONO.into()), mono);
     add_craft_fonts(&mut fonts);
+    add_installed_rtl_font(&mut fonts);
     ctx.set_fonts(fonts);
 }
+
+/// An installed font with the Arabic presentation forms the right-to-left catalogs are drawn in
+/// (see `i18n::arabic`), as a last fallback of every family: the bundled UI fonts have no Arabic.
+/// Windows, macOS and most Linux desktops ship one; without one the Arabic interface shows boxes.
+/// Until craft-fonts carries an Arabic UI face (then `add_craft_fonts` takes over).
+#[cfg(not(target_arch = "wasm32"))]
+fn add_installed_rtl_font(fonts: &mut FontDefinitions) {
+    if !crate::i18n::Lang::all().any(|l| l.rtl()) {
+        return;
+    }
+    let db = vectorcraft_text::FontDb::global();
+    let face = ["Segoe UI", "Arial", "Tahoma", "Noto Sans Arabic", "Geeza Pro", "DejaVu Sans", "Noto Naskh Arabic UI"]
+        .into_iter()
+        .filter_map(|family| db.face(family, "Regular"))
+        .find(|f| f.covers('ب') && f.covers('\u{FEDF}') && f.covers('\u{FEFB}'));
+    let Some(face) = face else { return };
+    let Some(path) = face.path() else { return };
+    let Ok(bytes) = std::fs::read(path) else { return };
+    let name = "installed-rtl-ui".to_string();
+    fonts.font_data.insert(name.clone(), Arc::new(FontData::from_owned(bytes)));
+    for stack in fonts.families.values_mut() {
+        stack.push(name.clone());
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+fn add_installed_rtl_font(_fonts: &mut FontDefinitions) {}
 
 /// The egui name of a craft-fonts face.
 pub(crate) fn craft_font_name(f: &vectorcraft_text::CraftFont) -> String {

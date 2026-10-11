@@ -16,6 +16,7 @@ vectorcraft-doc = { workspace = true }
 vectorcraft-brush = { workspace = true }
 vectorcraft-render = { workspace = true }
 vectorcraft-text = { workspace = true }
+unicode-bidi = "0.3.18"
 vectorcraft-tools = { workspace = true }
 vectorcraft-engine = { workspace = true }
 vectorcraft-svg = { workspace = true }

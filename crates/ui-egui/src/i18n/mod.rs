@@ -24,6 +24,7 @@
 //!   rows hold whole messages or templates such as `Couldn't open {name}: {e}`, and the values in
 //!   the placeholders are translated in turn (the reason after `: {e}` is often a message too).
 
+mod arabic;
 mod catalog;
 
 use std::sync::OnceLock;
@@ -43,7 +44,10 @@ pub struct LangInfo {
     pub plural: fn(u64) -> usize,
     /// Must the catalog cover every menu string? (checked by the tests)
     pub complete_menus: bool,
+    /// Written right to left: the catalog is turned into visual strings for egui (see [`arabic`]).
+    pub rtl: bool,
     catalog: OnceLock<Catalog>,
+    visual_name: OnceLock<String>,
 }
 
 fn plural_one_other(n: u64) -> usize {
@@ -52,6 +56,19 @@ fn plural_one_other(n: u64) -> usize {
 
 fn plural_none(_: u64) -> usize {
     0
+}
+
+/// Arabic (CLDR): `zero`, `one`, `two`, `few` (3–10 and 103–110…), `many` (11–99 and 111–199…),
+/// `other` (100, 1000…), so a plural row holds six forms.
+fn plural_arabic(n: u64) -> usize {
+    match (n, n % 100) {
+        (0, _) => 0,
+        (1, _) => 1,
+        (2, _) => 2,
+        (_, 3..=10) => 3,
+        (_, 11..=99) => 4,
+        _ => 5,
+    }
 }
 
 /// Czech: 1 is `one`, 2–4 `few`, everything else (0, 5…) `other`.
@@ -82,13 +99,40 @@ fn plural_east_slavic(n: u64) -> usize {
 }
 
 /// The registry. English first: it is the fallback and the source language.
-pub static LANGUAGES: [LangInfo; 12] = [
-    LangInfo { code: "en", name: "English", source: "", plural: plural_one_other, complete_menus: false, catalog: OnceLock::new() },
+pub static LANGUAGES: [LangInfo; 13] = [
+    LangInfo {
+        code: "en",
+        name: "English",
+        source: "",
+        plural: plural_one_other,
+        complete_menus: false,
+        rtl: false,
+        catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
+    },
     // Japanese: the whole interface (every menu string and `tl!` literal) and the status and error
     // messages, keeping the product, workspace and perspective preset names in English (`MENU_KEEP_AS_IS`).
-    LangInfo { code: "ja", name: "日本語", source: include_str!("ja.tsv"), plural: plural_none, complete_menus: true, catalog: OnceLock::new() },
+    LangInfo {
+        code: "ja",
+        name: "日本語",
+        source: include_str!("ja.tsv"),
+        plural: plural_none,
+        complete_menus: true,
+        rtl: false,
+        catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
+    },
     // Czech: every menu label (`menu_catalogs_translate_every_menu_label`); panels and dialogs not yet.
-    LangInfo { code: "cs", name: "Čeština", source: include_str!("cs.tsv"), plural: plural_czech, complete_menus: false, catalog: OnceLock::new() },
+    LangInfo {
+        code: "cs",
+        name: "Čeština",
+        source: include_str!("cs.tsv"),
+        plural: plural_czech,
+        complete_menus: false,
+        rtl: false,
+        catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
+    },
     // German: the whole interface and the status and error messages, keeping the same names in
     // English as Spanish; every `de-*` locale (`de-DE`, `de-AT`, `de-CH`, `de-LU` …) resolves here.
     LangInfo {
@@ -97,7 +141,9 @@ pub static LANGUAGES: [LangInfo; 12] = [
         source: include_str!("de.tsv"),
         plural: plural_one_other,
         complete_menus: true,
+        rtl: false,
         catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
     },
     // Spanish: the whole interface in neutral, international Spanish, keeping the same names in
     // English as Japanese; every `es-*` locale (`es-ES`, `es-MX`, `es-AR`, `es-419` …) resolves here.
@@ -107,11 +153,35 @@ pub static LANGUAGES: [LangInfo; 12] = [
         source: include_str!("es.tsv"),
         plural: plural_one_other,
         complete_menus: true,
+        rtl: false,
         catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
     },
     // French: the whole interface and the status and error messages, keeping the same names in
     // English as Spanish; every `fr-*` locale (`fr-FR`, `fr-BE`, `fr-CA`, `fr-CH` …) resolves here.
-    LangInfo { code: "fr", name: "Français", source: include_str!("fr.tsv"), plural: plural_french, complete_menus: true, catalog: OnceLock::new() },
+    LangInfo {
+        code: "fr",
+        name: "Français",
+        source: include_str!("fr.tsv"),
+        plural: plural_french,
+        complete_menus: true,
+        rtl: false,
+        catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
+    },
+    // Arabic: every menu label (`menu_catalogs_translate_every_menu_label`); panels and dialogs not
+    // yet. Right to left: egui draws the catalog's visual strings (see `arabic`), the menus and
+    // panels keep their left-to-right layout. Every `ar-*` locale resolves here.
+    LangInfo {
+        code: "ar",
+        name: "العربية",
+        source: include_str!("ar.tsv"),
+        plural: plural_arabic,
+        complete_menus: false,
+        rtl: true,
+        catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
+    },
     // Italian: the whole interface and the status and error messages, keeping the same names in
     // English as Spanish; every `it-*` locale (`it-IT`, `it-CH`, `it-SM` …) resolves here.
     LangInfo {
@@ -120,7 +190,9 @@ pub static LANGUAGES: [LangInfo; 12] = [
         source: include_str!("it.tsv"),
         plural: plural_one_other,
         complete_menus: true,
+        rtl: false,
         catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
     },
     // Russian: the whole interface and the status and error messages, keeping the same names in
     // English as Spanish; every `ru-*` locale (`ru-RU`, `ru-BY`, `ru-KZ` …) resolves here.
@@ -130,7 +202,9 @@ pub static LANGUAGES: [LangInfo; 12] = [
         source: include_str!("ru.tsv"),
         plural: plural_east_slavic,
         complete_menus: true,
+        rtl: false,
         catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
     },
     // Ukrainian: the whole interface and the status and error messages, with one/few/many
     // plural forms; every `uk-*` locale (including `uk-UA`) resolves here.
@@ -140,7 +214,9 @@ pub static LANGUAGES: [LangInfo; 12] = [
         source: include_str!("uk.tsv"),
         plural: plural_east_slavic,
         complete_menus: true,
+        rtl: false,
         catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
     },
     // Brazilian Portuguese: every menu label (`menu_catalogs_translate_every_menu_label`), every
     // `tl!` literal and the plural messages; left English on purpose are the `MENU_KEEP_AS_IS`
@@ -151,7 +227,9 @@ pub static LANGUAGES: [LangInfo; 12] = [
         source: include_str!("pt-br.tsv"),
         plural: plural_one_other,
         complete_menus: false,
+        rtl: false,
         catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
     },
     // Traditional Chinese in the vocabulary used in Taiwan; `zh-TW`, `zh-HK`, `zh-MO` and `zh-Hant-*`
     // locales all resolve here (see `candidates`).
@@ -161,7 +239,9 @@ pub static LANGUAGES: [LangInfo; 12] = [
         source: include_str!("zh-hant.tsv"),
         plural: plural_none,
         complete_menus: true,
+        rtl: false,
         catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
     },
     // Simplified Chinese in the vocabulary used in mainland China; `zh-CN`, `zh-SG`, `zh-Hans-*` and a
     // bare `zh` resolve here (see `candidates`).
@@ -171,13 +251,15 @@ pub static LANGUAGES: [LangInfo; 12] = [
         source: include_str!("zh-hans.tsv"),
         plural: plural_none,
         complete_menus: true,
+        rtl: false,
         catalog: OnceLock::new(),
+        visual_name: OnceLock::new(),
     },
 ];
 
 impl LangInfo {
     fn catalog(&self) -> &Catalog {
-        self.catalog.get_or_init(|| Catalog::parse(self.source))
+        self.catalog.get_or_init(|| Catalog::parse_with(self.source, self.rtl.then_some(arabic::visual as fn(&str) -> String)))
     }
 }
 
@@ -222,8 +304,14 @@ impl Lang {
         LANGUAGES.iter().map(Lang)
     }
 
+    /// The language's name in itself, as egui draws it (a right-to-left name in visual order).
     pub fn name(self) -> &'static str {
-        self.0.name
+        if self.0.rtl { self.0.visual_name.get_or_init(|| arabic::visual(self.0.name)).as_str() } else { self.0.name }
+    }
+
+    /// Is the language written right to left?
+    pub fn rtl(self) -> bool {
+        self.0.rtl
     }
 
     /// Does this language's catalog claim to cover every menu string and `tl!` literal?
