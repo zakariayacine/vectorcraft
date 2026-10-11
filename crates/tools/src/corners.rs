@@ -244,8 +244,20 @@ impl CornerDrag {
     /// Start a drag when the press `ev` is on a widget of the selection (Direct Selection:
     /// `any_path`).
     pub fn hit(cx: &ToolContext, ev: &PointerEvent, any_path: bool) -> Option<Self> {
-        let (widgets, p) = (CornerWidgets::for_tool(cx, any_path)?, ev.pos);
-        let widget = widgets.hit(p, cx.tol(5.0))?;
+        let (mut widgets, p) = (CornerWidgets::for_tool(cx, any_path)?, ev.pos);
+        let mut widget = widgets.hit(p, cx.tol(5.0))?;
+        // Direct Selection edits corners one by one: on a path selected whole (every widget
+        // showing), the drag takes the widget it started on alone, unless Shift holds them all.
+        // Corners picked by their anchors keep editing together, as the Selection tool's do.
+        if any_path
+            && !ev.mods.shift
+            && let Some(path) = widgets.paths.get(widget.0)
+            && cx.selection.partial(path.id).is_none()
+        {
+            let one = PathWidgets { id: path.id, xf: path.xf, widgets: vec![*path.widgets.get(widget.1)?], all: false };
+            widgets = CornerWidgets { paths: vec![one] };
+            widget = (0, 0);
+        }
         let radius = widgets.widget(widget.0, widget.1)?.radius;
         let outlines = widgets
             .paths
@@ -411,18 +423,22 @@ mod tests {
         assert!(CornerWidgets::of(&d, &Selection::default(), 1.0, true).is_none());
     }
 
+    /// The Selection tool rounds every corner from any widget; Direct Selection, as the public
+    /// documentation has it ("to edit each corner individually, select the Direct Selection
+    /// tool, and then drag any corner widget"), the corner of the widget dragged, or all of them
+    /// with Shift.
     #[test]
     fn dragging_a_widget_inward_rounds_all_corners_in_one_step() {
         let (d, id) = live_rect(0.0, Affine::translate((100.0, 100.0)));
         let s = selected(id);
         let p = paint();
         let cx = cx(&d, &s, &p);
-        for mut t in [crate::create("selection"), crate::create("directSelection")] {
+        for (mut t, corners) in [(crate::create("selection"), None), (crate::create("directSelection"), Some(json!([2])))] {
             assert!(t.pointer(&cx, &PointerEvent::new(PointerKind::Down, 190.0, 191.0)).is_empty());
             let a = t.pointer(&cx, &PointerEvent::new(PointerKind::Drag, 175.0, 176.0));
             assert_eq!(a[0], Action::Begin("Corner Radius".into()));
             assert!((radius(&a[1]) - 15.0).abs() < 1e-9);
-            assert!(matches!(&a[1], Action::Preview(_, v) if v["id"] == id.0));
+            assert!(matches!(&a[1], Action::Preview(_, v) if v["id"] == id.0 && v.get("corners") == corners.as_ref()), "{a:?}");
             assert!(t.overlays(&cx).iter().any(|o| matches!(o, Overlay::Measure { text, .. } if text == "Radius: 15.00 pt")));
             // Past the middle the corner is fully round; back outside it is square.
             assert_eq!(radius(&t.pointer(&cx, &PointerEvent::new(PointerKind::Drag, 100.0, 100.0))[0]), 50.0);
@@ -531,6 +547,20 @@ mod tests {
         assert!(t.pointer(&cx, &PointerEvent::new(PointerKind::Up, 190.0, 110.0)).is_empty());
     }
 
+    /// Direct Selection with Shift held drags every shown widget together, as the Selection tool.
+    #[test]
+    fn shift_dragging_a_widget_with_direct_selection_rounds_every_corner() {
+        let (d, id) = live_rect(0.0, Affine::translate((100.0, 100.0)));
+        let s = selected(id);
+        let p = paint();
+        let cx = cx(&d, &s, &p);
+        let shift = Mods { shift: true, ..Mods::default() };
+        let mut t = crate::create("directSelection");
+        assert!(t.pointer(&cx, &PointerEvent::new(PointerKind::Down, 190.0, 191.0).with_mods(shift)).is_empty());
+        let a = t.pointer(&cx, &PointerEvent::new(PointerKind::Drag, 175.0, 176.0).with_mods(shift));
+        assert_eq!(a[1], Action::Preview("object.setLiveShape".into(), json!({"id": id.0, "radius": 15.0})));
+    }
+
     #[test]
     fn direct_selected_corners_show_their_widgets_alone_and_round_alone() {
         let (d, id) = live_rect(0.0, Affine::translate((100.0, 100.0)));
@@ -559,16 +589,21 @@ mod tests {
         let whole = selected(id);
         let mut part = selected(id);
         part.anchors.insert(id, [(0, 0), (0, 7)].into());
-        for (s, extra) in [(&whole, json!({})), (&part, json!({"corners": [0]}))] {
+        // The Selection tool cycles every corner of a path selected whole; Direct Selection the
+        // clicked corner alone (as it rounds them), and the picked corners when anchors are.
+        for (s, tool, extra) in [
+            (&whole, "selection", json!({})),
+            (&whole, "directSelection", json!({"corners": [0]})),
+            (&part, "selection", json!({"corners": [0]})),
+            (&part, "directSelection", json!({"corners": [0]})),
+        ] {
             let cx = cx(&d, s, &p);
             let mut want = json!({"id": id.0, "kind": "invertedRound"});
             want.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
-            for tool in ["selection", "directSelection"] {
-                let mut t = crate::create(tool);
-                assert!(t.pointer(&cx, &PointerEvent::new(PointerKind::Down, 110.0, 110.0).with_mods(alt)).is_empty());
-                let a = t.pointer(&cx, &PointerEvent::new(PointerKind::Up, 110.0, 110.0).with_mods(alt));
-                assert_eq!(a, vec![Action::Exec("object.setLiveShape".into(), want.clone())], "{tool}");
-            }
+            let mut t = crate::create(tool);
+            assert!(t.pointer(&cx, &PointerEvent::new(PointerKind::Down, 110.0, 110.0).with_mods(alt)).is_empty());
+            let a = t.pointer(&cx, &PointerEvent::new(PointerKind::Up, 110.0, 110.0).with_mods(alt));
+            assert_eq!(a, vec![Action::Exec("object.setLiveShape".into(), want.clone())], "{tool}");
         }
         // A double-click on a widget opens Corners for the shown corners; elsewhere it doesn't.
         let cx1 = cx(&d, &part, &p);
@@ -640,7 +675,7 @@ mod tests {
         let c = vectorcraft_geom::corners::path_corners(&star_path(&d, id))[0];
         let want = 10.0 * (c.angle_deg() / 2.0).to_radians().sin();
         assert!((radius(&a[1]) - want).abs() < 1e-9, "{a:?} want {want}");
-        assert!(matches!(&a[1], Action::Preview(_, v) if v["id"] == id.0 && v.get("corners").is_none()), "every corner: {a:?}");
+        assert!(matches!(&a[1], Action::Preview(_, v) if v["id"] == id.0 && v["corners"] == json!([0])), "the tip alone: {a:?}");
         // The Selection tool drags the star instead.
         let mut t = crate::create("selection");
         t.pointer(&cx, &PointerEvent::new(PointerKind::Down, tip.x, tip.y));
